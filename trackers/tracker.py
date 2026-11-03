@@ -28,7 +28,7 @@ class Tracker:
 
         for frame_num, detection in enumerate(detections):
             cls_names = detection.names
-            cls_names_inv = {value: key for key, value in cls_names.items()}
+            cls_names_inv = {value.lower(): key for key, value in cls_names.items()}
             print(cls_names)
 
             # Convert to supervision detection format
