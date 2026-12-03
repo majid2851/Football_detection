@@ -6,12 +6,26 @@ import cv2
 def read_video(video_path):
     cap = cv2.VideoCapture(video_path)
     frames = []
-    while True:
-        ret, frame = cap.read()
-        if not ret:
-            break
-        frames.append(frame)
+    try:
+        while True:
+            ret, frame = cap.read()
+            if not ret:
+                break
+            frames.append(frame)
+    finally:
+        cap.release()
     return frames
+
+
+def video_fps(video_path, default=25.0):
+    cap = cv2.VideoCapture(video_path)
+    try:
+        fps = float(cap.get(cv2.CAP_PROP_FPS))
+    finally:
+        cap.release()
+    if fps != fps or fps < 1:
+        return float(default)
+    return fps
 
 
 def save_video(output_video_frames, output_video_path):
