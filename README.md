@@ -75,7 +75,17 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Place your weights at `models/best.pt` and a match clip at `video/video_sample.mp4` (or change the paths in `main.py`).
+The repo includes the pieces you need to try it immediately:
+
+| Path | Purpose |
+| --- | --- |
+| `models/best.pt` | Trained detector |
+| `video/video_sample.mp4` | Sample match clip |
+| `stubs/` | Cached tracks / camera shift (skips a full re-detect) |
+| `output_videos/output_video.avi` | Pre-rendered annotated result |
+| `assets/demo.gif` | Short preview used in this README |
+
+To run on your own footage, swap the video path in `main.py` and set `read_from_stub=False` (or delete `stubs/`).
 
 ---
 

@@ -18,15 +18,16 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
-# Model weights (too large for GitHub)
+# Model weights — keep only the detector used by main.py
 *.pt
 *.pth
 *.onnx
 *.engine
-models/
+models/*
+!models/best.pt
 weights/
 
-# Videos & large media
+# Videos & archives — keep the sample input and annotated output
 *.avi
 *.mp4
 *.mov
@@ -34,19 +35,24 @@ weights/
 *.rar
 *.zip
 *.7z
+video/*
+!video/video_sample.mp4
+output_videos/*
+!output_videos/output_video.avi
 
-# Runtime caches / stubs
-stubs/
+# Runtime caches — keep stubs so a pull can skip re-detection
 *.pkl
+stubs/*
+!stubs/track_stubs.pkl
+!stubs/camera_shift.pkl
 
-# Generated outputs
-output_videos/
+# Generated / scratch
 output_frames/
 runs/
 predict*/
 ultralytics*/
 
-# Training artefacts (keep notebooks + yaml via negation if needed)
+# Training artefacts
 training/runs/
 training/**/images/
 training/**/labels/
@@ -54,6 +60,6 @@ training/**/*.cache
 training/*.pt
 training.rar
 
-# Keep the README demo
+# README preview
 !assets/
 !assets/**
